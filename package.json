@@ -4,6 +4,7 @@
 	"private": false,
 	"description": "ジェミナル（geminal）を用いると、ターミナルでGeminiと会話をすることができます。",
 	"keywords": [
+		"ai",
 		"cli",
 		"bash",
 		"shell",
