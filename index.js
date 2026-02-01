@@ -34,20 +34,6 @@ const isTempMode = args.temp || false;
 const isClearMode = args.clear || false;
 const session = args.session || Date.now();
 
-if (!apiKey) {
-	console.error("Error: api key is not set.");
-	process.exit(1);
-}
-
-if (!prompt && !process.stdin.isTTY) {
-	prompt = await stdin();
-}
-
-if (!prompt) {
-	console.error("Error: prompt is not set.");
-	process.exit(1);
-}
-
 const sessionId = session;
 // const sessionId = process.ppid;
 const historyPath = path.join(dir, `${sessionId}.json`);
@@ -63,6 +49,20 @@ if (isClearMode) {
 }
 
 await fs.ensureDir(dir);
+
+if (!apiKey) {
+	console.error("Error: api key is not set.");
+	process.exit(1);
+}
+
+if (!prompt && !process.stdin.isTTY) {
+	prompt = await stdin();
+}
+
+if (!prompt) {
+	console.error("Error: prompt is not set.");
+	process.exit(1);
+}
 
 const configJson = config ? fs.readJsonSync(config) : {};
 
